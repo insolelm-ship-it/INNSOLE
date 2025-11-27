@@ -1,0 +1,119 @@
+# INNSOLE Backend API
+
+Backend server for INNSOLE pre-booking system with Excel storage and email notifications.
+
+## Quick Start
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment:**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your actual values
+   ```
+
+3. **Run the server:**
+   ```bash
+   # Development mode (with auto-reload)
+   npm run dev
+   
+   # Production mode
+   npm start
+   ```
+
+## API Endpoints
+
+### POST /api/prebooking
+Submit a new pre-booking request.
+
+**Request Body:**
+```json
+{
+  "fullName": "John Doe",
+  "phone": "9876543210",
+  "email": "john@example.com",
+  "city": "Chennai",
+  "medicineType": "insulin",
+  "quantity": 2,
+  "message": "Optional message"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Pre-booking received successfully",
+  "data": {
+    "fullName": "John Doe",
+    "email": "john@example.com",
+    "timestamp": "2025-11-27T08:32:36.000Z"
+  }
+}
+```
+
+### GET /api/health
+Health check endpoint.
+
+### GET /api/bookings
+Get all bookings (requires authentication in production).
+
+### GET /api/bookings/download
+Download bookings Excel file.
+
+## Deployment
+
+### Railway
+```bash
+# Install Railway CLI
+npm install -g @railway/cli
+
+# Login
+railway login
+
+# Deploy
+railway up
+```
+
+### Vercel
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel --prod
+```
+
+### Heroku
+```bash
+# Login
+heroku login
+
+# Create app
+heroku create innsole-api
+
+# Deploy
+git push heroku main
+```
+
+## Features
+
+- ✅ Excel file storage for bookings
+- ✅ Email notifications via Resend
+- ✅ CORS enabled
+- ✅ Input validation
+- ✅ Error handling
+- ✅ Admin endpoints for viewing bookings
+
+## Security Notes
+
+⚠️ **Important for Production:**
+- Add authentication to admin endpoints
+- Implement rate limiting
+- Add request validation middleware
+- Use HTTPS only
+- Secure environment variables
+- Add logging and monitoring
